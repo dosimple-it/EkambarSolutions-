@@ -96,7 +96,7 @@ nav.open{display:flex}nav a{padding:12px 0;border-bottom:1px solid var(--line)}
 <symbol id="q" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></symbol>
 </defs></svg>
 <a class="skip" href="#main">Skip to content</a>
-<div class="top"><div class="w"><span class="hide">Your trusted partner for recruitment & IT services</span><span><a href="tel:+919385306359"><svg class="i"><use href="#ph"/></svg>+91 93853 06359</a><a href="mailto:hr@ekambarsolutions.in"><svg class="i"><use href="#ml"/></svg>hr@ekambarsolutions.in</a></span></div></div>
+<div class="top"><div class="w"><span class="hide">Your trusted partner for recruitment & IT services</span><span><a href="mailto:hr@ekambarsolutions.in"><svg class="i"><use href="#ml"/></svg>hr@ekambarsolutions.in</a></span></div></div>
 <header><div class="w">
 <a class="logo" href="#"><img src="logo.png" alt="Ekambar Solutions — Recruitment | IT Services" width="159" height="46"></a>
 <button class="mb" aria-label="Menu" aria-expanded="false"><svg class="i"><use href="#mn"/></svg></button>
@@ -134,8 +134,9 @@ nav.open{display:flex}nav a{padding:12px 0;border-bottom:1px solid var(--line)}
 <div class="jl" id="jl" aria-live="polite"></div>
 
 <div class="two" id="apply"><div class="side"><h2 style="font-size:32px">Upload your resume</h2><p class="sub" style="font-size:16px">Apply to a role above or join our talent pool. Recruiters match you to new openings as they come in.</p>
-<ul><li>Free for candidates</li><li>PDF, DOC or DOCX, up to 5 MB</li><li>Your details go only to our recruitment team</li></ul></div>
-<div class="card"><form data-fs="New resume · Ekambar website"><div class="f">
+<ul><li>Free for candidates</li><li>PDF, DOC or DOCX, up to 5 MB</li><li>Your details go only to our recruitment team</li></ul>
+<button class="btn b1 tg" type="button" aria-expanded="false" aria-controls="rc">Upload resume</button></div>
+<div class="card" id="rc" hidden><form data-fs="New resume · Ekambar website"><div class="f">
 <label>Full name *<input name="Name" required autocomplete="name"></label>
 <label>Phone *<input name="Phone" type="tel" required pattern="[+0-9 ()\-]{10,16}" autocomplete="tel" placeholder="+91 98765 43210"></label>
 <label>Email *<input name="email" type="email" required autocomplete="email"></label>
@@ -151,8 +152,9 @@ nav.open{display:flex}nav a{padding:12px 0;border-bottom:1px solid var(--line)}
 <section class="sec dark" id="hire"><div class="w">
 <h2>Post a hiring requirement</h2><p class="sub">Tell us the role. We screen, shortlist and send you candidates, and we list the opening on our job board.</p>
 <div class="two" style="margin-top:0"><div class="side"><ul><li>Deep pool of blue-collar and white-collar talent</li><li>Shortlisted, pre-screened profiles</li><li>Bulk and entry-level drives handled end to end</li></ul>
-<p style="margin-top:20px">Prefer to talk? <a style="text-decoration:underline;font-weight:700" data-wa="Hi Ekambar Solutions, I'd like to discuss a hiring requirement." href="#" target="_blank" rel="noopener">Message us on WhatsApp</a>.</p></div>
-<div class="card"><form id="hf" data-fs="New job requirement · Ekambar website"><input type="hidden" name="Job_entry_for_jobs_js"><div class="f">
+<p style="margin-top:20px">Prefer to talk? <a style="text-decoration:underline;font-weight:700" data-wa="Hi Ekambar Solutions, I'd like to discuss a hiring requirement." href="#" target="_blank" rel="noopener">Message us on WhatsApp</a>.</p>
+<button class="btn b2 tg" style="margin-top:20px" type="button" aria-expanded="false" aria-controls="hc">Post a requirement</button></div>
+<div class="card" id="hc" hidden><form id="hf" data-fs="New job requirement · Ekambar website"><input type="hidden" name="Job_entry_for_jobs_js"><div class="f">
 <label>Company *<input name="Company" required autocomplete="organization"></label>
 <label>Contact person *<input name="Contact" required autocomplete="name"></label>
 <label>Official email *<input name="email" type="email" required></label>
@@ -203,6 +205,14 @@ const mb=$('.mb'),nav=$('#nav');
 mb.onclick=()=>mb.setAttribute('aria-expanded',nav.classList.toggle('open'));
 nav.onclick=e=>{if(e.target.closest('a')){nav.classList.remove('open');mb.setAttribute('aria-expanded',false)}};
 
+/* ---- Resume and hiring forms stay closed until clicked ---- */
+const FORMS={'#apply':'rc','#hire':'hc'};
+function show(id,open=true){const c=$('#'+id),b=$(`[aria-controls="${id}"]`);c.hidden=!open;b.setAttribute('aria-expanded',open);b.textContent=open?'Close form':b.dataset.label}
+$$('.tg').forEach(b=>{b.dataset.label=b.textContent;b.onclick=()=>show(b.getAttribute('aria-controls'),$('#'+b.getAttribute('aria-controls')).hidden)});
+document.addEventListener('click',e=>{const a=e.target.closest('a[href="#apply"],a[href="#hire"]');if(a)show(FORMS[a.getAttribute('href')])});
+const fromHash=()=>{if(FORMS[location.hash]){show(FORMS[location.hash]);$(location.hash).scrollIntoView()}};
+addEventListener('hashchange',fromHash);fromHash();
+
 /* ---- Job board ---- */
 const t0=new Date(Date.now()-864e5*2).toISOString().slice(0,10);
 const DEMO=[
@@ -230,7 +240,7 @@ function draw(){
 }
 ['input','change'].forEach(e=>$('#bar').addEventListener(e,draw));
 $('#rs').onclick=()=>{$("#kw").value=$('#fc').value=$('#fl').value='';draw()};
-$('#jl').onclick=e=>{const b=e.target.closest('[data-ap]');if(!b)return;const j=jobs.find(x=>x.id==b.dataset.ap);$('#ar').value=`${j.title} (${j.id}) · ${j.location}`;$('#apply').scrollIntoView();$('#apply input').focus({preventScroll:true})};
+$('#jl').onclick=e=>{const b=e.target.closest('[data-ap]');if(!b)return;const j=jobs.find(x=>x.id==b.dataset.ap);$('#ar').value=`${j.title} (${j.id}) · ${j.location}`;show('rc');$('#apply').scrollIntoView();$('#apply input').focus({preventScroll:true})};
 draw();
 
 /* ---- Forms: FormSubmit.co emails every submission (and the resume file) to C.email ---- */
