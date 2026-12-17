@@ -22,12 +22,10 @@ a{color:inherit;text-decoration:none}ul{list-style:none;padding:0}img{max-width:
 .b1{background:var(--g);color:#fff}.b1:hover{background:var(--gd)}
 .b2{background:var(--am);color:#2a1700}.b2:hover{background:#ffb13d}
 .b3{border-color:var(--g);color:var(--g);background:transparent}.b3:hover{background:var(--g);color:#fff}
-.bw{background:#25d366;color:#052e16}.bw:hover{background:#4be082}
 .btn:disabled{opacity:.6;cursor:wait}
 svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
 .skip{position:absolute;left:-999px}.skip:focus{left:10px;top:10px;background:#fff;padding:8px;z-index:99}
-.top{background:var(--gd);color:#dff3e6;font-size:14px;padding:7px 0}.top .w{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
-.top a{display:inline-flex;gap:6px;align-items:center;margin-left:18px}
+.top{background:var(--gd);color:#dff3e6;font-size:14px;padding:7px 0;overflow:hidden;white-space:nowrap}.mq{display:flex;width:max-content;animation:mq 28s linear infinite}.top:hover .mq{animation-play-state:paused}.mq span{padding-right:64px}@keyframes mq{to{transform:translateX(-50%)}}
 header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.96);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
 header .w{display:flex;align-items:center;gap:24px;height:68px}
 .logo img{height:46px;width:auto;display:block}
@@ -74,29 +72,27 @@ textarea{min-height:110px;resize:vertical}input[type=file]{padding:9px;backgroun
 .ct a.c{display:flex;gap:14px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line);font-weight:700}
 .ct .ic{width:44px;height:44px;border-radius:50%;background:var(--mist);color:var(--g);display:grid;place-items:center}
 footer{background:#04281a;color:#bfe0cb;padding:34px 0 90px;font-size:14px}footer .w{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:center}
+.fe{display:inline-flex;gap:8px;align-items:center;color:#fff;font-weight:700;font-size:15px}.fe:hover{text-decoration:underline}
 footer img{height:44px;background:#fff;border-radius:8px;padding:5px}
-.fab{position:fixed;right:20px;bottom:20px;z-index:60;padding:14px 20px;box-shadow:0 10px 30px rgba(0,0,0,.25)}
 .mbar{display:none}
 @media(max-width:900px){.hero .w,.two,.sv{grid-template-columns:1fr}.art{width:420px;right:-160px;top:200px;opacity:.2}.bar{grid-template-columns:1fr 1fr}.bar>:first-child{grid-column:1/-1}.sv{gap:16px}}
-@media(max-width:760px){.mb{display:block}.top .hide{display:none}
+@media(max-width:760px){.mb{display:block}
 nav{position:absolute;top:68px;left:0;right:0;background:#fff;flex-direction:column;align-items:stretch;gap:0;padding:8px 20px 16px;border-bottom:1px solid var(--line);display:none;margin:0}
 nav.open{display:flex}nav a{padding:12px 0;border-bottom:1px solid var(--line)}
-.hero{padding:40px 0 56px}.sec{padding:56px 0}.f{grid-template-columns:1fr}.card{padding:22px}.fab{display:none}
-.mbar{display:grid;grid-template-columns:repeat(3,1fr);position:fixed;left:0;right:0;bottom:0;z-index:60;background:#fff;border-top:1px solid var(--line);padding:8px;gap:8px}.mbar .btn{padding:10px 6px;font-size:14px}}
+.hero{padding:40px 0 56px}.sec{padding:56px 0}.f{grid-template-columns:1fr}.card{padding:22px}
+.mbar{display:grid;grid-template-columns:repeat(2,1fr);position:fixed;left:0;right:0;bottom:0;z-index:60;background:#fff;border-top:1px solid var(--line);padding:8px;gap:8px}.mbar .btn{padding:10px 6px;font-size:14px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto}}
 </style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute"><defs>
-<symbol id="ph" viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></symbol>
 <symbol id="ml" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></symbol>
-<symbol id="wa" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 4.5 16.8L21 21l-1.2-4.5A9 9 0 0 0 12 3z"/><path d="M9 8.5c0 3.5 3 6.5 6.5 6.5l1-1.8-2-1-1 1c-1-.5-2-1.5-2.5-2.5l1-1-1-2z"/></symbol>
 <symbol id="gl" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20 15 15 0 0 1 0-20z"/></symbol>
 <symbol id="mn" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></symbol>
 <symbol id="q" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></symbol>
 </defs></svg>
 <a class="skip" href="#main">Skip to content</a>
-<div class="top"><div class="w"><span class="hide">Your trusted partner for recruitment & IT services</span><span><a href="mailto:hr@ekambarsolutions.in"><svg class="i"><use href="#ml"/></svg>hr@ekambarsolutions.in</a></span></div></div>
+<div class="top" aria-label="Your trusted partner for recruitment & IT services"><div class="mq" aria-hidden="true"><span>Your trusted partner for recruitment & IT services</span><span>Your trusted partner for recruitment & IT services</span><span>Your trusted partner for recruitment & IT services</span><span>Your trusted partner for recruitment & IT services</span><span>Your trusted partner for recruitment & IT services</span><span>Your trusted partner for recruitment & IT services</span><span>Your trusted partner for recruitment & IT services</span><span>Your trusted partner for recruitment & IT services</span></div></div>
 <header><div class="w">
 <a class="logo" href="#"><img src="logo.png" alt="Ekambar Solutions — Recruitment | IT Services" width="159" height="46"></a>
 <button class="mb" aria-label="Menu" aria-expanded="false"><svg class="i"><use href="#mn"/></svg></button>
@@ -109,7 +105,7 @@ nav.open{display:flex}nav a{padding:12px 0;border-bottom:1px solid var(--line)}
 <h1>Empowering businesses with <em>talent & technology.</em></h1>
 <p class="lead">Recruitment support for non-IT companies, custom websites and software, and safety & cybersecurity training for your teams.</p>
 <div class="row"><a class="btn b1" href="#hire">I'm hiring</a><a class="btn b2" href="#jobs">I'm looking for a job</a></div>
-<p class="small">Just have a question? <a href="#contact">Send an enquiry</a> or <a data-wa="Hi Ekambar Solutions, I'd like to know more about your services." href="#" target="_blank" rel="noopener">chat on WhatsApp</a>.</p>
+<p class="small">Just have a question? <a href="#contact">Send an enquiry</a> or <a href="mailto:hr@ekambarsolutions.in">email us</a>.</p>
 </div>
 <aside class="panel"><h2>Latest openings</h2><div id="hp"></div><a class="btn b3" style="margin-top:14px" href="#apply">Upload your resume</a></aside>
 </div></section>
@@ -138,27 +134,27 @@ nav.open{display:flex}nav a{padding:12px 0;border-bottom:1px solid var(--line)}
 <button class="btn b1 tg" type="button" aria-expanded="false" aria-controls="rc">Upload resume</button></div>
 <div class="card" id="rc" hidden><form data-fs="New resume · Ekambar website"><div class="f">
 <label>Full name *<input name="Name" required autocomplete="name"></label>
-<label>Phone *<input name="Phone" type="tel" required pattern="[+0-9 ()\-]{10,16}" autocomplete="tel" placeholder="+91 98765 43210"></label>
+<label>Phone *<input name="Phone" type="tel" required pattern="[+0-9 \(\)\-]{10,16}" autocomplete="tel" placeholder="+91 98765 43210"></label>
 <label>Email *<input name="email" type="email" required autocomplete="email"></label>
 <label>Applying for *<select name="Applying for" id="ar" required><option>General talent pool (any suitable role)</option></select></label>
 <label>Experience *<select name="Experience" required><option>Fresher</option><option>1-3 years</option><option>3-5 years</option><option>5+ years</option></select></label>
 <label>Current location<input name="Location" placeholder="e.g. Coimbatore"></label>
 <label class="x">Key skills *<input name="Skills" required placeholder="e.g. Quality control, Tally, React, CNC operation"></label>
 <label class="x">Resume * <small>PDF, DOC, DOCX · max 5 MB</small><input type="file" name="attachment" accept=".pdf,.doc,.docx" required></label>
-<div class="x row"><button class="btn b1" type="submit">Submit resume</button><button class="btn bw" type="button" data-waf><svg class="i"><use href="#wa"/></svg>Send details on WhatsApp</button></div>
+<div class="x row"><button class="btn b1" type="submit">Submit resume</button></div>
 <p class="msg x" role="status"></p></div></form></div></div>
 </div></section>
 
 <section class="sec dark" id="hire"><div class="w">
 <h2>Post a hiring requirement</h2><p class="sub">Tell us the role. We screen, shortlist and send you candidates, and we list the opening on our job board.</p>
 <div class="two" style="margin-top:0"><div class="side"><ul><li>Deep pool of blue-collar and white-collar talent</li><li>Shortlisted, pre-screened profiles</li><li>Bulk and entry-level drives handled end to end</li></ul>
-<p style="margin-top:20px">Prefer to talk? <a style="text-decoration:underline;font-weight:700" data-wa="Hi Ekambar Solutions, I'd like to discuss a hiring requirement." href="#" target="_blank" rel="noopener">Message us on WhatsApp</a>.</p>
+<p style="margin-top:20px">Prefer email? Write to <a style="text-decoration:underline;font-weight:700" href="mailto:hr@ekambarsolutions.in">hr@ekambarsolutions.in</a>.</p>
 <button class="btn b2 tg" style="margin-top:20px" type="button" aria-expanded="false" aria-controls="hc">Post a requirement</button></div>
 <div class="card" id="hc" hidden><form id="hf" data-fs="New job requirement · Ekambar website"><input type="hidden" name="Job_entry_for_jobs_js"><div class="f">
 <label>Company *<input name="Company" required autocomplete="organization"></label>
 <label>Contact person *<input name="Contact" required autocomplete="name"></label>
 <label>Official email *<input name="email" type="email" required></label>
-<label>Phone *<input name="Phone" type="tel" required pattern="[+0-9 ()\-]{10,16}"></label>
+<label>Phone *<input name="Phone" type="tel" required pattern="[+0-9 \(\)\-]{10,16}"></label>
 <label>Job title *<input name="Job title" required placeholder="e.g. Production Supervisor"></label>
 <label>Category *<select name="Category" required><option>White-collar</option><option>Blue-collar</option><option>IT</option></select></label>
 <label>Location *<input name="Job location" required list="cities" placeholder="e.g. Coimbatore"><datalist id="cities"><option>Coimbatore<option>Chennai<option>Bangalore<option>Tiruppur<option>Hosur</datalist></label>
@@ -167,39 +163,34 @@ nav.open{display:flex}nav a{padding:12px 0;border-bottom:1px solid var(--line)}
 <label>Salary offered<input name="Salary" placeholder="e.g. ₹18,000 - ₹25,000 / month"></label>
 <label class="x">Job description & requirements *<textarea name="Description" required></textarea></label>
 <label class="x">On the job board, show company name?<select name="Show company name"><option>Yes</option><option>No, keep it confidential</option></select></label>
-<div class="x row"><button class="btn b2" type="submit">Submit requirement</button><button class="btn bw" type="button" data-waf><svg class="i"><use href="#wa"/></svg>Send on WhatsApp</button></div>
+<div class="x row"><button class="btn b2" type="submit">Submit requirement</button></div>
 <p class="msg x" role="status"></p></div></form></div></div>
 </div></section>
 
 <section class="sec" id="contact"><div class="w two" style="margin-top:0">
 <div class="ct"><h2>Enquire with us</h2><p class="sub" style="font-size:16px">Websites, software, training or staffing: tell us what you need and we'll reply quickly.</p>
-<a class="c" href="tel:+919385306359"><span class="ic"><svg class="i"><use href="#ph"/></svg></span>+91 93853 06359</a>
-<a class="c" data-wa="Hi Ekambar Solutions, I have an enquiry." href="#" target="_blank" rel="noopener"><span class="ic"><svg class="i"><use href="#wa"/></svg></span>WhatsApp chat</a>
 <a class="c" href="mailto:hr@ekambarsolutions.in"><span class="ic"><svg class="i"><use href="#ml"/></svg></span>hr@ekambarsolutions.in</a>
 <a class="c" href="https://ekambarsolutions.in"><span class="ic"><svg class="i"><use href="#gl"/></svg></span>ekambarsolutions.in</a></div>
 <div class="card"><form data-fs="New enquiry · Ekambar website"><div class="f">
 <label>Name *<input name="Name" required autocomplete="name"></label>
-<label>Phone *<input name="Phone" type="tel" required pattern="[+0-9 ()\-]{10,16}"></label>
+<label>Phone *<input name="Phone" type="tel" required pattern="[+0-9 \(\)\-]{10,16}"></label>
 <label>Email<input name="email" type="email"></label>
 <label>Company<input name="Company"></label>
 <label class="x">I'm interested in *<select name="Service" id="svc" required><option>Recruitment / staffing</option><option>Website / app / software development</option><option>IT consulting & support</option><option>Safety / cybersecurity training</option><option>Something else</option></select></label>
 <label class="x">Message *<textarea name="Message" required></textarea></label>
-<div class="x row"><button class="btn b1" type="submit">Send enquiry</button><button class="btn bw" type="button" data-waf><svg class="i"><use href="#wa"/></svg>Send on WhatsApp</button></div>
+<div class="x row"><button class="btn b1" type="submit">Send enquiry</button></div>
 <p class="msg x" role="status"></p></div></form></div>
 </div></section>
 </main>
-<footer><div class="w"><img src="logo.png" alt="Ekambar Solutions" width="152" height="44"><span>© 2026 Ekambar Solutions · Empowering Businesses with Talent & Technology</span></div></footer>
+<footer><div class="w"><img src="logo.png" alt="Ekambar Solutions" width="152" height="44"><a class="fe" href="mailto:hr@ekambarsolutions.in"><svg class="i"><use href="#ml"/></svg>hr@ekambarsolutions.in</a><span>© 2026 Ekambar Solutions · Empowering Businesses with Talent & Technology</span></div></footer>
 
-<a class="btn bw fab" data-wa="Hi Ekambar Solutions, I'd like to know more about your services." href="#" target="_blank" rel="noopener"><svg class="i"><use href="#wa"/></svg>WhatsApp us</a>
-<div class="mbar"><a class="btn b3" href="tel:+919385306359"><svg class="i"><use href="#ph"/></svg>Call</a><a class="btn bw" data-wa="Hi Ekambar Solutions, I'd like to know more about your services." href="#" target="_blank" rel="noopener"><svg class="i"><use href="#wa"/></svg>WhatsApp</a><a class="btn b1" href="#contact"><svg class="i"><use href="#q"/></svg>Enquire</a></div>
+<div class="mbar"><a class="btn b3" href="mailto:hr@ekambarsolutions.in"><svg class="i"><use href="#ml"/></svg>Email</a><a class="btn b1" href="#contact"><svg class="i"><use href="#q"/></svg>Enquire</a></div>
 <iframe name="fr" id="fr" title="form target" hidden></iframe>
 <script src="jobs.js"></script>
 <script>
-const C={email:'hr@ekambarsolutions.in',wa:'919385306359'};
+const C={email:'hr@ekambarsolutions.in'};
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
-const wa=t=>`https://wa.me/${C.wa}?text=${encodeURIComponent(t)}`;
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-$$('[data-wa]').forEach(a=>a.href=wa(a.dataset.wa));
 $$('[data-svc]').forEach(a=>a.addEventListener('click',()=>$('#svc').value=a.dataset.svc));
 const mb=$('.mb'),nav=$('#nav');
 mb.onclick=()=>mb.setAttribute('aria-expanded',nav.classList.toggle('open'));
@@ -236,7 +227,7 @@ function draw(){
  :L.map(j=>`<article class="job"><h3>${esc(j.title)}</h3><p><b>${j.confidential?'Confidential client':esc(j.company)}</b> · ${esc(j.location)}</p>
  <div class="meta"><span class="tag">${esc(j.category)}</span><span class="tag">${esc(j.type||'Full-time')}</span><span class="tag">${esc(j.experience)}</span>${j.openings>1?`<span class="tag">${+j.openings} openings</span>`:''}</div>
  ${j.salary?`<p><b>${esc(j.salary)}</b></p>`:''}<p>${esc(j.description)}</p><p style="font-size:13px">${ago(j.posted)}</p>
- <div class="row"><button class="btn b1" data-ap="${esc(j.id)}">Apply now</button><a class="btn bw" target="_blank" rel="noopener" href="${wa(`Hi, I'm interested in ${j.title} (${j.id}) at ${j.location}.`)}">WhatsApp</a></div></article>`).join('');
+ <div class="row"><button class="btn b1" data-ap="${esc(j.id)}">Apply now</button><a class="btn b3" href="mailto:${C.email}?subject=${encodeURIComponent(`Enquiry: ${j.title} (${j.id})`)}">Email</a></div></article>`).join('');
 }
 ['input','change'].forEach(e=>$('#bar').addEventListener(e,draw));
 $('#rs').onclick=()=>{$("#kw").value=$('#fc').value=$('#fl').value='';draw()};
@@ -245,12 +236,13 @@ draw();
 
 /* ---- Forms: FormSubmit.co emails every submission (and the resume file) to C.email ---- */
 const OK={'New resume':'Resume received. Our recruiters will contact you if there is a match.','New job':'Requirement received. We will call you shortly. Your opening goes live once our team approves it.','New enquiry':'Enquiry sent. We will get back to you shortly.'};
+let NEXT='thanks.html';try{NEXT=new URL('thanks.html',location.href).href}catch(_){}
 const msg=(f,t,err)=>{const m=$('.msg',f);m.textContent=t;m.className='msg x '+(err?'err':'ok');m.scrollIntoView({block:'nearest'})};
 function entry(f){const d=Object.fromEntries(new FormData(f));
  return {id:'J'+Date.now().toString(36).toUpperCase(),title:d['Job title'],company:d.Company,confidential:/^No/.test(d['Show company name']),category:d.Category,location:d['Job location'],type:+d.Openings>9?'Bulk hiring':'Full-time',experience:d.Experience,salary:d.Salary||'',openings:+d.Openings,posted:new Date().toISOString().slice(0,10),description:d.Description}}
 $$('form[data-fs]').forEach(f=>{
  f.action='https://formsubmit.co/'+C.email;f.method='post';f.enctype='multipart/form-data';f.target='fr';
- f.insertAdjacentHTML('afterbegin',`<input type="hidden" name="_captcha" value="false"><input type="hidden" name="_template" value="table"><input type="hidden" name="_subject" value="${f.dataset.fs}"><input type="hidden" name="_next" value="${new URL('thanks.html',location.href).href}"><input name="_honey" style="display:none" tabindex="-1" autocomplete="off">`);
+ f.insertAdjacentHTML('afterbegin',`<input type="hidden" name="_captcha" value="false"><input type="hidden" name="_template" value="table"><input type="hidden" name="_subject" value="${f.dataset.fs}"><input type="hidden" name="_next" value="${NEXT}"><input name="_honey" style="display:none" tabindex="-1" autocomplete="off">`);
  const b=$('button[type=submit]',f),t=b.textContent;
  f.addEventListener('submit',e=>{
   const x=$('input[type=file]',f)?.files[0];
@@ -259,15 +251,10 @@ $$('form[data-fs]').forEach(f=>{
   b.disabled=true;b.textContent='Sending…';const fr=$('#fr');let done;
   const fin=ok=>{if(done)return;done=1;b.disabled=false;b.textContent=t;
    if(ok){f.reset();msg(f,OK[Object.keys(OK).find(k=>f.dataset.fs.startsWith(k))])}
-   else msg(f,'We could not send this just now. Please use the WhatsApp button or call +91 93853 06359.',1)};
+   else msg(f,'We could not send this just now. Please email us at hr@ekambarsolutions.in.',1)};
   fr.onload=()=>{try{fin(fr.contentWindow.location.pathname.endsWith('thanks.html'))}catch(_){fin(0)}};
   setTimeout(()=>fin(0),30000);
  });
- $('[data-waf]',f).onclick=()=>{
-  if(!f.checkValidity())return f.reportValidity();
-  const L=[...new FormData(f)].filter(([k,v])=>k[0]!='_'&&k!='attachment'&&k!='Job_entry_for_jobs_js'&&v).map(([k,v])=>`${k}: ${v}`);
-  open(wa(`${f.dataset.fs.split(' · ')[0]}\n${L.join('\n')}`),'_blank','noopener');
- };
 });
 </script>
 </body>
