@@ -134,8 +134,8 @@ nav.open{display:flex}nav a{padding:12px 0;border-bottom:1px solid var(--line)}
 <button class="btn b1 tg" type="button" aria-expanded="false" aria-controls="rc">Upload resume</button></div>
 <div class="card" id="rc" hidden><form data-fs="New resume · Ekambar website"><div class="f">
 <label>Full name *<input name="Name" required autocomplete="name"></label>
-<label>Phone *<input name="Phone" type="tel" required pattern="[+0-9 \(\)\-]{10,16}" autocomplete="tel" placeholder="+91 98765 43210"></label>
-<label>Email *<input name="email" type="email" required autocomplete="email"></label>
+<label>Phone *<input name="Phone" type="tel" required pattern="[6-9][0-9]{9}" inputmode="numeric" autocomplete="tel" placeholder="10-digit mobile number"></label>
+<label>Email *<input name="email" type="email" required autocomplete="email" pattern="[A-Za-z0-9._%+\-]+@([A-Za-z0-9\-]+\.)+[A-Za-z]{2,}" maxlength="80"></label>
 <label>Applying for *<select name="Applying for" id="ar" required><option>General talent pool (any suitable role)</option></select></label>
 <label>Experience *<select name="Experience" required><option>Fresher</option><option>1-3 years</option><option>3-5 years</option><option>5+ years</option></select></label>
 <label>Current location<input name="Location" placeholder="e.g. Coimbatore"></label>
@@ -153,8 +153,8 @@ nav.open{display:flex}nav a{padding:12px 0;border-bottom:1px solid var(--line)}
 <div class="card" id="hc" hidden><form id="hf" data-fs="New job requirement · Ekambar website"><input type="hidden" name="Job_entry_for_jobs_js"><div class="f">
 <label>Company *<input name="Company" required autocomplete="organization"></label>
 <label>Contact person *<input name="Contact" required autocomplete="name"></label>
-<label>Official email *<input name="email" type="email" required></label>
-<label>Phone *<input name="Phone" type="tel" required pattern="[+0-9 \(\)\-]{10,16}"></label>
+<label>Official email *<input name="email" type="email" required pattern="[A-Za-z0-9._%+\-]+@([A-Za-z0-9\-]+\.)+[A-Za-z]{2,}" maxlength="80"></label>
+<label>Phone *<input name="Phone" type="tel" required pattern="[6-9][0-9]{9}" inputmode="numeric"></label>
 <label>Job title *<input name="Job title" required placeholder="e.g. Production Supervisor"></label>
 <label>Category *<select name="Category" required><option>White-collar</option><option>Blue-collar</option><option>IT</option></select></label>
 <label>Location *<input name="Job location" required list="cities" placeholder="e.g. Coimbatore"><datalist id="cities"><option>Coimbatore<option>Chennai<option>Bangalore<option>Tiruppur<option>Hosur</datalist></label>
@@ -173,8 +173,8 @@ nav.open{display:flex}nav a{padding:12px 0;border-bottom:1px solid var(--line)}
 <a class="c" href="https://ekambarsolutions.in"><span class="ic"><svg class="i"><use href="#gl"/></svg></span>ekambarsolutions.in</a></div>
 <div class="card"><form data-fs="New enquiry · Ekambar website"><div class="f">
 <label>Name *<input name="Name" required autocomplete="name"></label>
-<label>Phone *<input name="Phone" type="tel" required pattern="[+0-9 \(\)\-]{10,16}"></label>
-<label>Email<input name="email" type="email"></label>
+<label>Phone *<input name="Phone" type="tel" required pattern="[6-9][0-9]{9}" inputmode="numeric"></label>
+<label>Email<input name="email" type="email" pattern="[A-Za-z0-9._%+\-]+@([A-Za-z0-9\-]+\.)+[A-Za-z]{2,}" maxlength="80"></label>
 <label>Company<input name="Company"></label>
 <label class="x">I'm interested in *<select name="Service" id="svc" required><option>Recruitment / staffing</option><option>Website / app / software development</option><option>IT consulting & support</option><option>Safety / cybersecurity training</option><option>Something else</option></select></label>
 <label class="x">Message *<textarea name="Message" required></textarea></label>
@@ -233,6 +233,11 @@ function draw(){
 $('#rs').onclick=()=>{$("#kw").value=$('#fc').value=$('#fl').value='';draw()};
 $('#jl').onclick=e=>{const b=e.target.closest('[data-ap]');if(!b)return;const j=jobs.find(x=>x.id==b.dataset.ap);$('#ar').value=`${j.title} (${j.id}) · ${j.location}`;show('rc');$('#apply').scrollIntoView();$('#apply input').focus({preventScroll:true})};
 draw();
+
+/* ---- Phone and email validation ---- */
+$$('input[type=tel]').forEach(i=>i.addEventListener('input',()=>{let v=i.value.replace(/\D/g,'');if(v.length>10&&v.startsWith('91'))v=v.slice(2);if(v.length>10&&v[0]=='0')v=v.slice(1);i.value=v.slice(0,10)}));
+$$('input[type=email]').forEach(i=>i.addEventListener('blur',()=>{i.value=i.value.trim()}));
+$$('input[type=tel],input[type=email]').forEach(i=>{i.addEventListener('input',()=>i.setCustomValidity(''));i.addEventListener('invalid',()=>i.setCustomValidity(i.validity.valueMissing?'Please fill in this field.':i.type=='tel'?'Enter a valid 10-digit mobile number (starting with 6, 7, 8 or 9).':'Enter a valid email address, like name@example.com.'))});
 
 /* ---- Forms: FormSubmit.co emails every submission (and the resume file) to C.email ---- */
 const OK={'New resume':'Resume received. Our recruiters will contact you if there is a match.','New job':'Requirement received. We will call you shortly. Your opening goes live once our team approves it.','New enquiry':'Enquiry sent. We will get back to you shortly.'};
