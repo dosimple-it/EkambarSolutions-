@@ -150,7 +150,7 @@ nav.open{display:flex}nav a{padding:12px 0;border-bottom:1px solid var(--line)}
 <div class="two" style="margin-top:0"><div class="side"><ul><li>Deep pool of blue-collar and white-collar talent</li><li>Shortlisted, pre-screened profiles</li><li>Bulk and entry-level drives handled end to end</li></ul>
 <p style="margin-top:20px">Prefer email? Write to <a style="text-decoration:underline;font-weight:700" href="mailto:hr@ekambarsolutions.in">hr@ekambarsolutions.in</a>.</p>
 <button class="btn b2 tg" style="margin-top:20px" type="button" aria-expanded="false" aria-controls="hc">Post a requirement</button></div>
-<div class="card" id="hc" hidden><form id="hf" data-fs="New job requirement · Ekambar website"><input type="hidden" name="Job_entry_for_jobs_js"><div class="f">
+<div class="card" id="hc" hidden><form id="hf" data-fs="New job requirement · Ekambar website"><div class="f">
 <label>Company *<input name="Company" required autocomplete="organization"></label>
 <label>Contact person *<input name="Contact" required autocomplete="name"></label>
 <label>Official email *<input name="email" type="email" required pattern="[A-Za-z0-9._%+\-]+@([A-Za-z0-9\-]+\.)+[A-Za-z]{2,}" maxlength="80"></label>
@@ -163,7 +163,7 @@ nav.open{display:flex}nav a{padding:12px 0;border-bottom:1px solid var(--line)}
 <label>Salary offered<input name="Salary" placeholder="e.g. ₹18,000 - ₹25,000 / month"></label>
 <label class="x">Job description & requirements *<textarea name="Description" required></textarea></label>
 <label class="x">On the job board, show company name?<select name="Show company name"><option>Yes</option><option>No, keep it confidential</option></select></label>
-<div class="x row"><button class="btn b2" type="submit">Submit requirement</button></div>
+<div class="x row"><button class="btn b2" type="submit">Submit requirement</button><input type="hidden" name="PASTE_THIS_LINE_INTO_jobs.js"></div>
 <p class="msg x" role="status"></p></div></form></div></div>
 </div></section>
 
@@ -252,7 +252,7 @@ $$('form[data-fs]').forEach(f=>{
  f.addEventListener('submit',e=>{
   const x=$('input[type=file]',f)?.files[0];
   if(x&&(!/\.(pdf|docx?)$/i.test(x.name)||x.size>5e6)){e.preventDefault();return msg(f,'Please attach a PDF, DOC or DOCX file under 5 MB.',1)}
-  if(f.id=='hf')f.elements.Job_entry_for_jobs_js.value=JSON.stringify(entry(f));
+  if(f.id=='hf')f.elements['PASTE_THIS_LINE_INTO_jobs.js'].value=JSON.stringify(entry(f))+',';
   b.disabled=true;b.textContent='Sending…';const fr=$('#fr');let done;
   const fin=ok=>{if(done)return;done=1;b.disabled=false;b.textContent=t;
    if(ok){f.reset();msg(f,OK[Object.keys(OK).find(k=>f.dataset.fs.startsWith(k))])}
